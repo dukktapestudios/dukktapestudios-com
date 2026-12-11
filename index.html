@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dukktape Studios</title>
+<style>
+  :root{
+    --bg:#141318; --panel:#1d1c22; --panel2:#24232b;
+    --line:#33313c; --text:#f2efe8; --muted:#b9b4a8;
+    --accent:#6f9a73; --accent-light:#9cc39f; --gold:#d9b15c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 50% -120px, rgba(111,154,115,.22), transparent 70%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.5;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  main{
+    width:100%; max-width:860px;
+    padding:56px 22px 48px;
+    text-align:center;
+  }
+  .logo{
+    width:168px; height:168px; display:block; margin:0 auto 22px;
+    filter:drop-shadow(0 10px 26px rgba(0,0,0,.45));
+  }
+  h1{
+    margin:0 0 14px;
+    font-size:clamp(2.2rem, 6vw, 3.4rem);
+    letter-spacing:-.01em; font-weight:800;
+  }
+  .status{
+    display:inline-flex; align-items:center; gap:10px;
+    margin:0 auto 44px; padding:10px 20px;
+    border:1px solid rgba(217,177,92,.45); border-radius:999px;
+    background:rgba(217,177,92,.08); color:var(--gold);
+    font-size:1.05rem; font-weight:600;
+  }
+  .status .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(217,177,92,.18)}
+  .buckets{
+    list-style:none; margin:0 0 44px; padding:0;
+    display:grid; grid-template-columns:repeat(5,1fr); gap:14px;
+  }
+  .buckets li{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:14px;
+    padding:22px 10px;
+    font-size:1.05rem; font-weight:600;
+    display:flex; align-items:center; justify-content:center; min-height:92px;
+  }
+  .buckets li span{display:block; width:28px; height:3px; border-radius:3px; background:var(--accent); margin:0 auto 12px}
+  .buckets li div{width:100%}
+  .links{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:12px;
+  }
+  .links a{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 20px; border-radius:12px;
+    background:var(--panel); border:1px solid var(--line);
+    color:var(--text); text-decoration:none; font-weight:600;
+    transition:border-color .15s, background .15s;
+  }
+  .links a:hover,.links a:focus-visible{border-color:var(--accent-light); background:var(--panel2)}
+  .links a.primary{background:var(--accent); border-color:var(--accent); color:#0f130f}
+  .links a.primary:hover{background:var(--accent-light)}
+  .links svg{width:18px;height:18px;flex:none}
+  footer{padding:0 20px 28px; color:var(--muted); font-size:.9rem; text-align:center}
+
+  @media (max-width:760px){
+    .buckets{grid-template-columns:1fr; max-width:360px; margin-left:auto; margin-right:auto}
+    .buckets li{min-height:64px; padding:16px 10px}
+  }
+  @media (max-width:480px){
+    main{padding:40px 16px 36px}
+    .logo{width:132px;height:132px;margin-bottom:16px}
+    .status{margin-bottom:32px;font-size:1rem}
+    .buckets{margin-bottom:32px;gap:10px}
+    .links{flex-direction:column; align-items:stretch}
+    .links a{justify-content:center}
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="assets/dukktape-duck.png" alt="Dukktape Studios logo" width="168" height="168">
+  <h1>Dukktape Studios</h1>
+  <p class="status"><span class="dot" aria-hidden="true"></span>Under construction &middot; Coming soon</p>
+
+  <ul class="buckets">
+    <li><div><span aria-hidden="true"></span>Games</div></li>
+    <li><div><span aria-hidden="true"></span>Shop</div></li>
+    <li><div><span aria-hidden="true"></span>Content</div></li>
+    <li><div><span aria-hidden="true"></span>Stories and Books</div></li>
+    <li><div><span aria-hidden="true"></span>Apps and Tech</div></li>
+  </ul>
+
+  <nav class="links" aria-label="Links">
+    <a class="primary" href="https://hoofprintlegends.com">Hoofprint Legends</a>
+    <a href="https://x.com/dukktapeStudios" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      @dukktapeStudios
+    </a>
+    <a href="mailto:dukktapestudios@gmail.com">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      dukktapestudios@gmail.com
+    </a>
+  </nav>
+</main>
+</body>
+</html>
