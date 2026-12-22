@@ -31,14 +31,36 @@
   }
   .hazard.bottom{box-shadow:0 -2px 0 rgba(0,0,0,.5), inset 0 -1px 0 rgba(255,255,255,.2)}
 
-  header{height:64px; flex:none; display:flex; align-items:center; justify-content:space-between;
-    padding:0 64px; border-bottom:1px solid rgba(255,255,255,.06);}
+  header{min-height:64px; height:auto; flex:none; display:flex; align-items:center; justify-content:space-between;
+    gap:16px; padding:10px 64px; border-bottom:1px solid rgba(255,255,255,.06);}
   .brand{display:flex; align-items:center; gap:12px; font-family:"Barlow Condensed","Inter",sans-serif;
     font-weight:700; font-size:22px; letter-spacing:.06em; text-transform:uppercase; color:#e7e9ec}
   .brand img{width:46px; height:46px; object-fit:contain}
   .brand b{color:var(--yellow); font-weight:700}
+  .brand-text{display:flex; flex-direction:row; align-items:center; gap:10px; line-height:1}
+  .vet{display:inline-flex; align-items:center; align-self:center; height:16px; padding:0 6px;
+    border:1px solid rgba(245,197,24,.42); border-radius:3px;
+    font-family:"JetBrains Mono",monospace; font-size:9px; font-weight:500;
+    letter-spacing:.18em; text-transform:uppercase; color:rgba(245,197,24,.86);
+    background:rgba(245,197,24,.06)}
+  .header-tools{display:flex; flex-direction:column; align-items:flex-end; gap:7px; min-width:0}
   .job{font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:.12em; color:var(--muted); text-transform:uppercase}
   .job span{color:var(--yellow)}
+  .shop-links{display:flex; align-items:center; justify-content:flex-end; gap:7px; flex-wrap:wrap}
+  .pill{display:inline-flex; align-items:center; justify-content:center; height:26px; padding:0 11px;
+    border-radius:4px; border:1px solid #4a515b;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.09), transparent 46%),
+      linear-gradient(160deg,#343941,#23272c 68%,#1e2126);
+    color:#d7dce3; text-decoration:none; font-family:"JetBrains Mono",monospace; font-size:11px;
+    letter-spacing:.1em; text-transform:uppercase; line-height:1; white-space:nowrap;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 rgba(0,0,0,.38)}
+  .pill:hover,.pill:focus-visible{border-color:#f5c518; color:#fff; outline:none}
+  .pill.donate{height:26px; padding:0 12px; border-radius:4px; border-color:#141518;
+    background:var(--yellow); color:#141518; font-family:"Anton","Archivo Black",sans-serif;
+    font-size:13px; letter-spacing:.08em; font-weight:400;
+    box-shadow:0 0 0 2px var(--yellow), 0 3px 0 rgba(0,0,0,.4)}
+  .pill.donate:hover,.pill.donate:focus-visible{filter:brightness(1.06); color:#141518}
 
   main{flex:1; display:grid; grid-template-columns: 600px 1fr; gap:40px; padding:26px 64px 18px; align-items:center; min-height:0}
 
@@ -122,6 +144,8 @@
     html,body{height:auto}
     body{overflow:auto; min-height:100vh}
     header{height:auto; min-height:64px; padding:12px 20px; gap:10px; flex-wrap:wrap}
+    .header-tools{width:100%; align-items:flex-start}
+    .shop-links{width:100%; justify-content:flex-end}
     main{grid-template-columns:1fr; gap:22px; padding:18px 20px 24px; align-items:start}
     .bench{height:auto; padding:18px 10px 10px}
     .plate{width:min(480px, calc(100vw - 56px)); height:auto; aspect-ratio:7/8}
@@ -141,7 +165,11 @@
     header{align-items:flex-start}
     .brand{font-size:18px}
     .brand img{width:38px; height:38px}
+    .brand-text{flex-direction:column; align-items:flex-start; gap:3px}
+    .vet{align-self:flex-start; font-size:8px; letter-spacing:.14em; height:15px; padding:0 5px}
     .job{width:100%; font-size:11px; letter-spacing:.08em}
+    .pill{height:24px; padding:0 9px; font-size:10px; letter-spacing:.08em}
+    .pill.donate{height:24px; padding:0 10px; font-size:12px}
     .badge{font-size:22px; padding:10px 16px 10px 12px; gap:10px}
     .badge svg{width:24px; height:24px}
     .product{grid-template-columns:1fr; padding:18px 16px 18px 18px}
@@ -155,8 +183,16 @@
 <body>
   <div class="hazard" aria-hidden="true"></div>
   <header>
-    <div class="brand"><img src="assets/dukktape_studios_logo_v4_smirk_transparent.png" alt=""><span>Dukk<b>tape</b> Studios</span></div>
-    <div class="job">Workshop status: <span>build in progress</span></div>
+    <div class="brand"><img src="assets/dukktape_studios_logo_v4_smirk_transparent.png" alt=""><span class="brand-text"><span>Dukk<b>tape</b> Studios</span><span class="vet">Veteran Owned</span></span></div>
+    <div class="header-tools">
+      <div class="job">Workshop status: <span>build in progress</span></div>
+      <nav class="shop-links" aria-label="Shop and support">
+        <a class="pill" href="https://www.ebay.com/usr/dukktapestudios" target="_blank" rel="noopener noreferrer">eBay</a>
+        <a class="pill" href="https://www.etsy.com/shop/DukktapeStudios" target="_blank" rel="noopener noreferrer">Etsy</a>
+        <a class="pill" href="https://x.com/dukktapeStudios" target="_blank" rel="noopener noreferrer" aria-label="Dukktape Studios on X">X</a>
+        <a class="pill donate" href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=dukktapestudios%40gmail.com&amp;item_name=Dukktape%20Studios&amp;currency_code=USD" target="_blank" rel="noopener noreferrer">Donate</a>
+      </nav>
+    </div>
   </header>
 
   <main>
