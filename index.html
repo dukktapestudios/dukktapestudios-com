@@ -310,6 +310,65 @@
     .coming-grid{grid-template-columns:1fr}
     .slot-tag{white-space:normal; font-size:13px; letter-spacing:.08em}
   }
+
+  /* Workshop Mailbox · fan-mail PO Box */
+  .mail-wrap{padding:4px 64px 36px;}
+  .mail-card{
+    position:relative; display:flex; flex-direction:column; gap:16px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.05), transparent 42%),
+      linear-gradient(160deg,#2c3138,#202429 65%,#1a1d22);
+    border:1px solid var(--edge); border-radius:20px; padding:32px 42px;
+    box-shadow:0 24px 48px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .mail-card::before{content:""; position:absolute; left:0; top:22px; bottom:22px; width:6px; border-radius:0 4px 4px 0; background:var(--yellow)}
+  .mail-kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:500;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--yellow);
+  }
+  .mail-kicker i{width:8px; height:8px; border-radius:50%; background:var(--yellow); display:inline-block}
+  .mail-card h2{
+    margin:0; font-family:"Anton","Archivo Black",sans-serif; font-weight:400;
+    text-transform:uppercase; font-size:42px; line-height:1.08; letter-spacing:.01em; color:#fff;
+  }
+  .mail-card h2 em{font-style:normal; color:var(--yellow)}
+  .mail-card > p{
+    margin:0; font-size:20px; line-height:1.55; color:#e4e8ee; max-width:980px;
+  }
+  .mail-address{
+    margin:4px 0 0; padding:22px 26px 24px;
+    background:#121417;
+    border:2px solid var(--yellow); border-radius:12px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 10px 22px rgba(0,0,0,.35);
+    font-style:normal;
+    display:flex; flex-direction:column; gap:6px;
+    max-width:640px;
+  }
+  .mail-address span{
+    display:block; color:#fff; font-weight:700;
+    font-family:"Inter",system-ui,sans-serif;
+    font-size:clamp(28px, 3.4vw, 40px); line-height:1.22; letter-spacing:.01em;
+  }
+  .mail-address .mail-box{
+    color:var(--yellow); font-size:clamp(34px, 4.2vw, 48px); letter-spacing:.02em;
+  }
+  @media (max-width:1100px){
+    .mail-wrap{padding:4px 32px 28px}
+    .mail-card{padding:26px 30px}
+    .mail-card h2{font-size:36px}
+    .mail-card > p{font-size:18px}
+    .mail-address{padding:18px 20px 20px}
+  }
+  @media (max-width:860px){
+    .mail-wrap{padding:4px 20px 24px}
+    .mail-card{padding:22px 22px}
+    .mail-card h2{font-size:30px}
+    .mail-card > p{font-size:17.5px}
+    .mail-address{max-width:none; padding:16px 16px 18px}
+    .mail-address span{font-size:28px}
+    .mail-address .mail-box{font-size:34px}
+  }
 </style>
 </head>
 <body>
@@ -390,7 +449,18 @@
     </div>
   </section>
 
-
+  <section class="mail-wrap" aria-label="The Workshop Mailbox">
+    <div class="mail-card">
+      <div class="mail-kicker"><i></i>Fan Mail · PO Box</div>
+      <h2>The Workshop Mailbox — Fan Mail Encouraged</h2>
+      <p>Real mail beats algorithms. Send a postcard, letter, drawing, or card — if it fits in the box, I'll read it:</p>
+      <address class="mail-address">
+        <span>Dukktape Studios</span>
+        <span class="mail-box">PO Box 62</span>
+        <span>Caledonia, IL 61011</span>
+      </address>
+    </div>
+  </section>
 
   <section class="coming-wrap" aria-label="Coming soon projects">
     <div class="coming-head">
