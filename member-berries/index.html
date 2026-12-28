@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Member Berries Binder · Dukktape Studios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Barlow+Condensed:wght@700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--yellow:#f5c518; --text:#f1f2f4; --muted:#a9b0ba;}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"Inter",system-ui,sans-serif; color:var(--text);
+    background:
+      radial-gradient(1100px 620px at 28% 42%, rgba(255,255,255,.055), transparent 70%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 2px, transparent 2px 6px),
+      linear-gradient(180deg,#22252a 0%, #17191c 100%);
+    overflow:hidden}
+  .viewer{position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:14px 20px 12px; gap:10px}
+  .topbar{width:100%; max-width:1380px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex:none}
+  .title{font-family:"Anton","Archivo Black",sans-serif; font-size:30px; letter-spacing:.04em; text-transform:uppercase; line-height:1}
+  .title em{font-style:normal; color:var(--yellow)}
+  .hint{font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .stage{flex:1; min-height:0; width:100%; display:flex; align-items:center; justify-content:center; position:relative}
+
+  /* open binder */
+  .binder{position:relative; display:flex; align-items:stretch; justify-content:center;
+    height:100%; max-height:720px; padding:22px 26px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.06), transparent 40%),
+      linear-gradient(160deg,#1d1f23,#0e0f11 70%);
+    border-radius:18px; border:2px solid #050506;
+    box-shadow:0 30px 60px rgba(0,0,0,.7), inset 0 0 0 6px #15171a, inset 0 0 0 8px #2a2d33;
+  }
+  .binder::before{content:""; position:absolute; inset:10px; border-radius:12px; border:1px dashed rgba(255,255,255,.10); pointer-events:none}
+  .side{position:relative; height:100%; aspect-ratio:3/4; background:#0b0c0e; border-radius:4px; overflow:hidden;
+    box-shadow:0 6px 16px rgba(0,0,0,.6)}
+  .side img{display:block; width:100%; height:100%; object-fit:contain; cursor:zoom-in; background:#0b0c0e}
+  .side.left{border-radius:6px 2px 2px 6px}
+  .side.right{border-radius:2px 6px 6px 2px}
+  .side .pgnum{position:absolute; left:8px; bottom:8px; padding:3px 8px; border-radius:3px; background:rgba(10,11,13,.82); color:#fff;
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; pointer-events:none}
+  .side.empty{background:linear-gradient(160deg,#141518,#0c0d0f); display:flex; align-items:center; justify-content:center}
+  .side.empty span{font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#4b515a}
+  .spine{position:relative; width:64px; flex:none; margin:0 -2px; z-index:3;
+    background:linear-gradient(90deg,#07080a,#1b1d21 30%,#26292e 50%,#1b1d21 70%,#07080a);
+    box-shadow:inset 8px 0 12px rgba(0,0,0,.6), inset -8px 0 12px rgba(0,0,0,.6)}
+  .ring{position:absolute; left:50%; width:78px; height:26px; transform:translateX(-50%);
+    border-radius:50%;
+    border:7px solid transparent;
+    background:
+      linear-gradient(180deg,#f4f6f8,#aeb4bc 45%,#6d737b 70%,#d7dbe0) border-box;
+    -webkit-mask:linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    box-shadow:0 3px 4px rgba(0,0,0,.6);
+  }
+  .ring{background:none; border:7px solid #c5cad1;
+    border-top-color:#f3f5f7; border-bottom-color:#7c828a;
+    -webkit-mask:none; mask:none;
+    box-shadow:0 3px 5px rgba(0,0,0,.65), inset 0 1px 1px rgba(255,255,255,.6)}
+  .ring:nth-child(1){top:16%}
+  .ring:nth-child(2){top:47%}
+  .ring:nth-child(3){top:78%}
+
+  /* closed cover view */
+  .binder.cover-view .side.left, .binder.cover-view .spine{display:none}
+  .binder.cover-view{padding:22px 30px}
+
+  .controls{flex:none; display:flex; align-items:center; gap:14px; padding-bottom:4px}
+  button.nav{height:42px; padding:0 20px; border-radius:5px; border:1px solid #4a515b; cursor:pointer;
+    background:linear-gradient(180deg, rgba(255,255,255,.09), transparent 46%), linear-gradient(160deg,#343941,#23272c 68%,#1e2126);
+    color:#e7e9ec; font-family:"Anton","Archivo Black",sans-serif; font-size:18px; letter-spacing:.08em; text-transform:uppercase;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 2px 0 rgba(0,0,0,.38)}
+  button.nav:hover{border-color:var(--yellow)}
+  button.nav:disabled{opacity:.35; cursor:default}
+  .tabs{display:flex; gap:6px}
+  .tabs button{height:42px; min-width:64px; padding:0 12px; border-radius:5px 5px 0 0; border:1px solid #4a515b; border-bottom:none; cursor:pointer;
+    background:#23272c; color:#c9ced6; font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase}
+  .tabs button.on{background:var(--yellow); color:#141518; border-color:var(--yellow); font-weight:700}
+
+  /* zoom */
+  .zoom{position:fixed; inset:0; background:rgba(5,6,7,.92); display:none; align-items:center; justify-content:center; z-index:20; cursor:zoom-out}
+  .zoom.on{display:flex}
+  .zoom img{max-height:96vh; max-width:96vw; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,.8)}
+  .zoom .close{position:absolute; top:16px; right:20px; color:#fff; font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:.1em; text-transform:uppercase}
+  @media (max-width:860px){
+    body{overflow:auto}
+    .viewer{position:static; min-height:100vh; padding:12px}
+    .stage{flex:none}
+    .binder{flex-direction:column; height:auto; max-height:none; width:100%; padding:16px}
+    .side{width:100%; height:auto}
+    .spine{width:100%; height:44px; margin:-2px 0}
+    .ring{top:50% !important; transform:translate(-50%,-50%) rotate(90deg)}
+    .ring:nth-child(1){left:20%}
+    .ring:nth-child(2){left:50%}
+    .ring:nth-child(3){left:80%}
+    .controls{flex-wrap:wrap; justify-content:center}
+    .topbar{flex-direction:column; align-items:flex-start; gap:6px}
+    .title{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<div class="viewer" role="dialog" aria-label="Member Berries binder">
+  <div class="topbar">
+    <div class="title">Member Berries <em>Binder</em></div>
+    <div class="hint" id="status">Cover · click the page to zoom</div>
+  </div>
+  <div class="stage">
+    <div class="binder cover-view" id="binder">
+      <div class="side left" id="leftSide"><img id="leftImg" alt=""><span class="pgnum" id="leftNum"></span></div>
+      <div class="spine" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span></div>
+      <div class="side right" id="rightSide"><img id="rightImg" alt=""><span class="pgnum" id="rightNum"></span></div>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="nav" id="prev">‹ Previous</button>
+    <div class="tabs" id="tabs"></div>
+    <button class="nav" id="next">Next ›</button>
+  </div>
+</div>
+<div class="zoom" id="zoom"><span class="close">Click anywhere to close</span><img id="zoomImg" alt=""></div>
+<script>
+const P = [
+  {src:'page_00.jpg', label:'Cover'},
+  {src:'page_01.jpg', label:'Page 1'},
+  {src:'page_02.jpg', label:'Page 2'},
+  {src:'page_03.jpg', label:'Page 3'},
+  {src:'page_04.jpg', label:'Page 4'},
+  {src:'page_05.jpg', label:'Page 5'},
+  {src:'page_06.jpg', label:'Page 6'},
+  {src:'page_07.jpg', label:'Page 7'},
+];
+// views: cover, then spreads
+const views = [
+  {tab:'Cover', left:null, right:0},
+  {tab:'Pages 1–2', left:1, right:2},
+  {tab:'Pages 3–4', left:3, right:4},
+  {tab:'Pages 5–6', left:5, right:6},
+  {tab:'Page 7', left:7, right:null},
+];
+let v = 0;
+const q = new URLSearchParams(location.search);
+if (q.has('view')) v = Math.max(0, Math.min(views.length-1, parseInt(q.get('view'),10)||0));
+const binder=document.getElementById('binder');
+const tabs=document.getElementById('tabs');
+views.forEach((vw,i)=>{const b=document.createElement('button'); b.textContent=vw.tab; b.onclick=()=>{v=i; render();}; tabs.appendChild(b);});
+function setSide(sideId, imgId, numId, idx){
+  const side=document.getElementById(sideId), img=document.getElementById(imgId), num=document.getElementById(numId);
+  side.classList.remove('empty');
+  const old=side.querySelector('.empty-label'); if(old) old.remove();
+  if(idx===null){
+    img.style.display='none'; num.style.display='none';
+    side.classList.add('empty');
+    const s=document.createElement('span'); s.className='empty-label'; s.textContent='No page'; side.appendChild(s);
+    return;
+  }
+  img.style.display='block'; num.style.display='block';
+  img.src=P[idx].src; img.alt='Member Berries binder '+P[idx].label; num.textContent=P[idx].label;
+  img.onclick=(e)=>{e.stopPropagation(); openZoom(P[idx]);};
+}
+function render(){
+  const vw=views[v];
+  binder.classList.toggle('cover-view', v===0);
+  if(v!==0) setSide('leftSide','leftImg','leftNum',vw.left);
+  setSide('rightSide','rightImg','rightNum',vw.right);
+  document.getElementById('prev').disabled = v===0;
+  document.getElementById('next').disabled = v===views.length-1;
+  [...tabs.children].forEach((b,i)=>b.classList.toggle('on', i===v));
+  document.getElementById('status').textContent = vw.tab + ' · click a page to zoom';
+}
+document.getElementById('prev').onclick=()=>{if(v>0){v--; render();}};
+document.getElementById('next').onclick=()=>{if(v<views.length-1){v++; render();}};
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft' && v>0){v--; render();}
+  if(e.key==='ArrowRight' && v<views.length-1){v++; render();}
+  if(e.key==='Escape') closeZoom();
+});
+const zoom=document.getElementById('zoom');
+function openZoom(p){document.getElementById('zoomImg').src=p.src; document.getElementById('zoomImg').alt=p.label; zoom.classList.add('on');}
+function closeZoom(){zoom.classList.remove('on');}
+zoom.onclick=closeZoom;
+render();
+</script>
+</body>
+</html>

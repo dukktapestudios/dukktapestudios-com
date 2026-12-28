@@ -369,6 +369,43 @@
     .mail-address span{font-size:28px}
     .mail-address .mail-box{font-size:34px}
   }
+
+/* Member Berries binder (About card, right side) */
+.mb-binder{position:relative; display:block; width:var(--bw,180px); aspect-ratio:3/4; cursor:pointer; text-decoration:none;
+  transform:perspective(900px) rotateY(-14deg); transform-style:preserve-3d; transition:transform .2s ease;
+  filter:drop-shadow(0 18px 22px rgba(0,0,0,.65));}
+.mb-binder:hover,.mb-binder:focus-visible{transform:perspective(900px) rotateY(-6deg) translateY(-3px); outline:none}
+.mb-binder .cover{position:absolute; inset:0; border-radius:6px 12px 12px 6px; overflow:hidden;
+  border:2px solid #0b0c0e; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08), 6px 0 0 -1px #2a2d33, 9px 0 0 -1px #111316;}
+.mb-binder .cover img{display:block; width:100%; height:100%; object-fit:cover}
+.mb-binder .spine{position:absolute; left:0; top:0; bottom:0; width:11%;
+  background:linear-gradient(90deg,#050506 0%,#1c1e22 35%,#2c2f35 60%,#0c0d0f 100%);
+  border-radius:6px 0 0 6px; box-shadow:inset -2px 0 3px rgba(0,0,0,.7);}
+.mb-binder .zip{position:absolute; right:-5px; top:4%; bottom:4%; width:9px; border-radius:4px;
+  background:
+    repeating-linear-gradient(180deg,#d9dde3 0 3px,#7d838c 3px 5px,#eef1f4 5px 7px,#6c727a 7px 9px);
+  box-shadow:0 0 0 1px #2a2d33, 1px 0 3px rgba(0,0,0,.6);}
+.mb-binder .zip::after{content:""; position:absolute; right:-3px; top:14%; width:14px; height:26px; border-radius:3px;
+  background:linear-gradient(180deg,#f1f3f6,#9aa0a8 60%,#5d626a); box-shadow:0 2px 3px rgba(0,0,0,.6);}
+.mb-binder .pages{position:absolute; right:-9px; top:3%; bottom:3%; width:8px; z-index:-1;
+  background:repeating-linear-gradient(90deg,#e9e6dc 0 1px,#bdb9ad 1px 2px); border-radius:0 3px 3px 0;}
+.mb-tag{display:inline-block; margin-top:12px; padding:5px 10px; border-radius:4px; background:var(--yellow); color:#141518;
+  font-family:"Anton","Archivo Black",sans-serif; font-size:15px; letter-spacing:.08em; text-transform:uppercase; line-height:1;
+  box-shadow:0 0 0 2px #141518, 0 3px 0 rgba(0,0,0,.45); white-space:nowrap}
+.mb-name{font-family:"Barlow Condensed",sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#fff; line-height:1.05}
+.mb-sub{font-family:"JetBrains Mono",monospace; text-transform:uppercase; letter-spacing:.14em; color:var(--yellow)}
+
+.bio-card{display:grid; grid-template-columns:1fr 300px; column-gap:28px; align-items:center}
+.bio-card > .bio-text{display:flex; flex-direction:column; gap:14px; min-width:0}
+.mb-bio{display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:6px 0}
+.mb-bio .mb-binder{--bw:190px}
+.mb-bio .mb-name{font-size:24px; margin-top:12px}
+.mb-bio .mb-sub{font-size:11px; margin-top:6px}
+
+@media (max-width:860px){
+  .bio-card{grid-template-columns:1fr}
+  .mb-bio{padding-top:10px}
+}
 </style>
 </head>
 <body>
@@ -440,12 +477,19 @@
   </main>
 
   <section class="bio-wrap" aria-label="About Dukktape Studios">
-    <div class="bio-card">
+    <div class="bio-card"><div class="bio-text">
       <div class="bio-kicker"><i></i>About · Behind the Tape</div>
       <h2>Just a guy, a laptop, and <em>an internet connection.</em></h2>
       <p><strong>I'm just a guy with my own issues, a laptop, and an internet connection.</strong></p>
       <p>No real studio besides where I am at the time, no big team, and no pretending I have it all figured out. Most days I'm bouncing between designing original card games, throwing together scrappy little apps and games, clearing out what I don't need, and trying to take better care of my health and my life along the way.</p>
       <p>I'm not always consistent, and plenty of things take a few tries. I just keep showing up, learning as I go, and duct-taping it together until it works.</p>
+    </div>
+      <div class="mb-bio"><a class="mb-binder" href="member-berries/" aria-label="Open the Member Berries binder">
+          <span class="pages" aria-hidden="true"></span>
+          <span class="cover"><img src="member-berries/page_00.jpg" alt="Member Berries binder cover"></span>
+          <span class="spine" aria-hidden="true"></span>
+          <span class="zip" aria-hidden="true"></span>
+        </a><span class="mb-tag">Click to open</span><div class="mb-name">Member Berries<br>Binder</div><div class="mb-sub">Flip through the cards</div></div>
     </div>
   </section>
 
